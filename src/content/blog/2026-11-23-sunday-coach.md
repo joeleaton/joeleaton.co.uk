@@ -12,6 +12,10 @@ featuredImage: /images/uploads/sunday-coach-canvas.png
 readTime: null
 ---
 
+It can be pretty boring and repetitive coaching yourself (running that is). So lately I've been looking at ways of jazzing it up a bit, while learning some new skills. I already have a training plan and a way of tracking my workouts so here's a project where I coach myself every week based on how I did against my plan. And what, if anything, I need to adapt. And it's me coaching me in my own voice. It's a bit creepy.
+
+## Current state
+
 Every Sunday night I do the same thing. Open JAVA, my training log (yeah, my own version of Strava), and look back through the week. Open Elevate, the plan I coach from, and look at what's coming up - for me and the folk I coach. I jump between the two side by side, do some mental maths on miles and paces, and decide whether next week still makes sense based on how well the previous week went.
 
 I built both of those apps. They both sit on Supabase. And as of yet they had never once spoken to each other. They were built for different purposes. Elevate for the people I coach - I just then happened to put my own training plan in it. JAVA was built for me, no more of my fitness and physiological data for companies with me paying. And as of yet they had never once spoken to each other.
