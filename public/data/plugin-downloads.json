@@ -130,6 +130,16 @@
         "life": null,
         "juwen-public": 3
       }
+    },
+    {
+      "date": "2026-12-04",
+      "downloads": {
+        "orbit": 9,
+        "tides": 48,
+        "st-bartholomews": 2,
+        "life": null,
+        "juwen-public": 4
+      }
     }
   ]
 }
