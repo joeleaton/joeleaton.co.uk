@@ -12,7 +12,7 @@ year: 2026
 location: Parallel Universes
 featured: true
 featuredImage: /images/uploads/orbit.gif
-videoUrl: ''
+videoUrl: https://youtu.be/uGOswRPuSjA?si=P68c-QKim1ETjKsm
 technologies:
   - C++
   - JUCE
