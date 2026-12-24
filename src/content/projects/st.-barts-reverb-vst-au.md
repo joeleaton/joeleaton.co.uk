@@ -85,16 +85,16 @@ Download St Barts | https://github.com/joeleaton/st-bartholomews | outline
 The build is ad-hoc signed, not notarised, and the files pick up macOS's download quarantine on the way to you — so macOS will block them on first open until you clear it. This is expected.
 
 1. Unzip and copy the components to:
-    - AU → `~/Library/Audio/Plug-Ins/Components/St Barts Reverb.component`
-    - VST3 → `~/Library/Audio/Plug-Ins/VST3/St Barts Reverb.vst3`
+    - AU → `~/Library/Audio/Plug-Ins/Components/St Bartholomew's.component`
+    - VST3 → `~/Library/Audio/Plug-Ins/VST3/St Bartholomew's.vst3`
     - Standalone → wherever you like (e.g. `/Applications`)
 2. Clear the download quarantine. Open Terminal and run, adjusting paths if needed:
 
 ```plain
-  xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/St\ Barts\ Reverb.component
-   xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/St\ Barts\ Reverb.vst3
-   xattr -dr com.apple.quarantine /Applications/St\ Barts\ Reverb.app
+xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/St\ Bartholomew\'s.component
+xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/St\ Bartholomew\'s.vst3
+xattr -dr com.apple.quarantine /Applications/St\ Bartholomew\'s.app
 ```
 
 3. First launch of the standalone: if macOS still warns of an unidentified developer, open System Settings → Privacy & Security and click Open Anyway in the note near the bottom. You only do this once.
-4. In your DAW, rescan the plug-in list if St Barts Reverb doesn't appear.
+4. In your DAW, rescan the plug-in list if St Bartholomew's doesn't appear.
