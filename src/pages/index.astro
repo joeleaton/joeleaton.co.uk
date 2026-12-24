@@ -3,15 +3,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import DomainCard from '../components/DomainCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import BlogCard from '../components/BlogCard.astro';
+import PluginStrip from '../components/PluginStrip.astro';
 import FilterBar from '../components/FilterBar.astro';
 import { getCollection } from 'astro:content';
 import { url } from '../utils/paths';
-import { sortProjects } from '../utils/projects';
+import { isPlugin, sortProjects } from '../utils/projects';
 
 const allProjects = await getCollection('projects', ({ data }) => !data.draft);
 const featuredProjects = sortProjects(allProjects)
-  .filter((p) => p.data.featured)
+  .filter((p) => p.data.featured && !isPlugin(p.data))
   .slice(0, 6);
+
+const plugins = sortProjects(allProjects)
+  .filter((p) => isPlugin(p.data))
+  .slice(0, 5);
 
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 const latestPosts = allPosts
@@ -83,6 +88,9 @@ const filters = [
       </div>
     </div>
   </section>
+
+  <!-- Audio Plugins -->
+  {plugins.length > 0 && <PluginStrip plugins={plugins} />}
 
   <!-- Featured Projects -->
   {featuredProjects.length > 0 && (

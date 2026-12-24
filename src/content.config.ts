@@ -17,6 +17,12 @@ const projects = defineCollection({
     featured: z.boolean().default(false),
     featuredImage: z.string().nullable().optional().default(''),
     videoUrl: z.string().nullable().optional().default(''),
+    // Fill in to show the project in the homepage plugin strip (see PluginStrip.astro)
+    plugin: z.object({
+      name: z.string().nullable().optional(),
+      type: z.string().nullable().optional(),
+      image: z.string().nullable().optional(),
+    }).nullable().optional(),
     technologies: z.array(z.string()).nullable().optional().default([]),
     links: z.object({
       paper: z.string().nullable().optional().default(''),

@@ -12,6 +12,10 @@ year: 2026
 location: Outer Space
 featured: false
 featuredImage: /images/uploads/Screenshot 2026-02-11 at 11.01.51.png
+plugin:
+  name: Elysium
+  type: Drone synth for plugdata
+  image: /images/uploads/plugin-elysium.jpg
 videoUrl: https://youtu.be/gBaBZgYGAqQ
 technologies:
   - Plugdata

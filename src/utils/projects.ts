@@ -20,3 +20,10 @@ export function sortProjects<T extends { data: { year: number; publishedDate: Da
     (a, b) => projectSortDate(b.data).getTime() - projectSortDate(a.data).getTime()
   );
 }
+
+/** True when a project has the details needed for the homepage plugin strip. */
+export function isPlugin(data: {
+  plugin?: { name?: string | null; image?: string | null } | null;
+}): boolean {
+  return Boolean(data.plugin?.name && data.plugin?.image);
+}
