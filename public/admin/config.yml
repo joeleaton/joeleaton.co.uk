@@ -41,6 +41,15 @@ collections:
       - { label: "Location", name: "location", widget: "string", required: false }
       - { label: "Featured", name: "featured", widget: "boolean", default: false }
       - { label: "Featured Image", name: "featuredImage", widget: "image", required: false }
+      - label: "Audio Plugin"
+        name: "plugin"
+        widget: "object"
+        required: false
+        hint: "Only for audio plugins. Adds the project to the plugin strip on the homepage (newest five) instead of Featured Projects"
+        fields:
+          - { label: "Short Name", name: "name", widget: "string", required: false, hint: "e.g. Tides" }
+          - { label: "Type", name: "type", widget: "string", required: false, hint: "e.g. Resonator synth" }
+          - { label: "Close-up Image", name: "image", widget: "image", required: false, hint: "A tight crop of the interface, roughly 4:3" }
       - { label: "Video URL", name: "videoUrl", widget: "string", required: false, hint: "Paste any YouTube or Vimeo URL — auto-converts to embed" }
       - label: "Technologies"
         name: "technologies"

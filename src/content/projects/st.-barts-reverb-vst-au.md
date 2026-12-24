@@ -12,6 +12,10 @@ year: 2025
 location: Brighton, UK
 featured: true
 featuredImage: /images/uploads/St-Barts-gif.gif
+plugin:
+  name: St. Bartholomew’s
+  type: Church reverb
+  image: /images/uploads/plugin-st-bartholomews.jpg
 videoUrl: ''
 technologies:
   - C++

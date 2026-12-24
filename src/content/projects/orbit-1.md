@@ -12,6 +12,10 @@ year: 2026
 location: Parallel Universes
 featured: true
 featuredImage: /images/uploads/orbit.gif
+plugin:
+  name: Orbit
+  type: Granular effect
+  image: /images/uploads/plugin-orbit.jpg
 videoUrl: https://youtu.be/uGOswRPuSjA?si=P68c-QKim1ETjKsm
 technologies:
   - C++

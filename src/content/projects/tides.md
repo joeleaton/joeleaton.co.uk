@@ -12,6 +12,10 @@ year: 2026
 location: The depths of the ocean
 featured: true
 featuredImage: ''
+plugin:
+  name: Tides
+  type: Resonator synth
+  image: /images/uploads/plugin-tides.jpg
 videoUrl: https://youtu.be/WaDlOtqikvY
 technologies:
   - '- C++'

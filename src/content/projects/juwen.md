@@ -12,6 +12,10 @@ year: 2026
 location: A spare room, circa 1982
 featured: true
 featuredImage: /images/uploads/juwen-hero.png
+plugin:
+  name: Juwen
+  type: Juno-6 style polysynth
+  image: /images/uploads/plugin-juwen.jpg
 videoUrl: ''
 technologies:
   - C++
