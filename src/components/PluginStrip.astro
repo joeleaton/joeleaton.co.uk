@@ -21,7 +21,7 @@ const { plugins } = Astro.props;
       </a>
     </div>
 
-    <ul class="plugins-grid">
+    <ul class:list={['plugins-row', { many: plugins.length > 5 }]} style={`--cols: ${plugins.length === 6 ? 3 : 4}`}>
       {plugins.map(({ data }) => (
         <li>
           <a href={url(`/projects/${data.slug}`)} class="plugin-card">
@@ -66,18 +66,34 @@ const { plugins } = Astro.props;
     padding: var(--space-xs) 0;
   }
 
-  /* Cards carry their own padding for the hover highlight, so pull the row
-     out by the same amount to keep the images aligned with the page edge. */
-  .plugins-grid {
-    --card-pad: 12px;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+  /* The newest plugin is open by default. Hovering (or tabbing to) another
+     card widens it while the rest narrow. Cards carry their own padding for
+     the hover highlight, so the row is pulled out to match the page edge. */
+  .plugins-row {
+    --card-pad: 10px;
+    --shot-height: 280px;
+    display: flex;
     margin: 0 calc(var(--card-pad) * -1);
+    /* Room for wrapped labels, so the page doesn't move as widths change */
+    min-height: calc(var(--shot-height) + 7.5rem);
+  }
+
+  .plugins-row li {
+    flex: 1 1 0;
+    min-width: 130px;
+    transition: flex-grow 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+      min-width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .plugins-row:not(:hover, :has(:focus-visible)) li:first-child,
+  .plugins-row li:hover,
+  .plugins-row:not(:hover) li:has(:focus-visible) {
+    flex-grow: 2.6;
+    min-width: 300px;
   }
 
   .plugin-card {
     display: block;
-    height: 100%;
     padding: var(--card-pad);
     border-radius: 16px;
     color: var(--text-primary);
@@ -87,26 +103,37 @@ const { plugins } = Astro.props;
 
   .plugin-shot {
     display: block;
-    aspect-ratio: 4 / 3;
+    position: relative;
+    height: var(--shot-height);
     margin-bottom: 0.875rem;
     border-radius: 10px;
     overflow: hidden;
     background: var(--bg-secondary);
   }
 
+  /* Fixed width and centred, so widening a card reveals more of the image */
   .plugin-shot img {
-    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: max(560px, 100%);
+    max-width: none;
     height: 100%;
     object-fit: cover;
+    transform: translateX(-50%);
     transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .plugin-name {
     display: block;
     font-family: var(--font-display);
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     font-weight: var(--weight-bold);
     line-height: 1.25;
+  }
+
+  .many .plugin-name {
+    font-size: 1rem;
   }
 
   .plugin-type {
@@ -124,24 +151,58 @@ const { plugins } = Astro.props;
 
   .plugin-card:hover img,
   .plugin-card:focus-visible img {
-    transform: scale(1.05);
+    transform: translateX(-50%) scale(1.05);
   }
 
-  /* Small screens: a row to swipe through, with the next card peeking in */
-  @media (max-width: 900px) {
-    .plugins-grid {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x proximity;
+  /* Too narrow for six or more in one row: use a grid so all stay visible */
+  @media (max-width: 1249px) {
+    .plugins-row.many {
+      --shot-height: 180px;
+      display: grid;
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+      min-height: 0;
     }
 
-    .plugins-grid li {
-      flex: 0 0 min(66%, 280px);
-      scroll-snap-align: start;
+    .plugins-row.many li:nth-child(n) {
+      min-width: 0;
+    }
+
+    .plugins-row.many li:first-child:nth-last-child(odd) {
+      grid-column: span 2;
+    }
+  }
+
+  /* Small screens: newest across the top, the rest in pairs */
+  @media (max-width: 900px) {
+    .plugins-row,
+    .plugins-row.many {
+      --shot-height: 130px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      min-height: 0;
+    }
+
+    .plugins-row li:nth-child(n) {
+      min-width: 0;
+    }
+
+    .plugins-row li:first-child,
+    .plugins-row li:last-child:nth-child(even),
+    .plugins-row.many li:first-child:nth-last-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    .plugins-row li:first-child .plugin-shot {
+      height: 180px;
+    }
+
+    .plugin-shot img {
+      width: max(280px, 100%);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .plugins-row li,
     .plugin-card,
     .plugin-shot img {
       transition: none;

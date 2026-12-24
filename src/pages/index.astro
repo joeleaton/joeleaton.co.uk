@@ -16,7 +16,7 @@ const featuredProjects = sortProjects(allProjects)
 
 const plugins = sortProjects(allProjects)
   .filter((p) => isPlugin(p.data))
-  .slice(0, 5);
+  .slice(0, 8);
 
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 const latestPosts = allPosts
