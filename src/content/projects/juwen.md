@@ -16,7 +16,7 @@ plugin:
   name: Juwen
   type: Juno-6 style polysynth
   image: /images/uploads/plugin-juwen.jpg
-videoUrl: ''
+videoUrl: https://youtu.be/DkbjL9ze0KM
 technologies:
   - C++
   - JUCE
