@@ -259,7 +259,13 @@ const accent = borderColors[primaryCategory] || 'var(--accent-primary)';
 
 <script>
   // Payhip's checkout overlay, only on pages with a Payhip button
-  if (document.querySelector('.payhip-buy-button')) {
+  const payhipButtons = document.querySelectorAll('.payhip-buy-button');
+  if (payhipButtons.length > 0) {
+    // Counted on the analytics page, next to completed downloads
+    payhipButtons.forEach((button) => {
+      button.addEventListener('click', () => (window as any).gtag?.('event', 'get_plugin'));
+    });
+
     const script = document.createElement('script');
     script.src = 'https://payhip.com/payhip.js';
     document.head.append(script);
