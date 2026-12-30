@@ -775,9 +775,26 @@
   <!-- Plugin downloads tab -->
   <div id="tabDownloads" role="tabpanel" aria-labelledby="tabBtnDownloads" hidden>
     <div class="realtime-header">
-      <h2>Plugin Downloads</h2>
+      <h2>Payhip Downloads</h2>
+      <span class="realtime-updated" id="payhipUpdated"></span>
+    </div>
+
+    <p style="margin-bottom:1.5rem;color:var(--text-secondary);">Checkouts recorded by Google Analytics, which can take a day or two to appear. Ad blockers hide some, so your <a href="https://payhip.com/" target="_blank" rel="noopener" style="color:var(--accent-secondary);">Payhip dashboard</a> has the exact figures and customer emails.</p>
+
+    <div id="payhipError" class="error-msg" style="display:none;"></div>
+    <div id="payhipCards" class="stat-grid"></div>
+
+    <div class="data-panel" style="margin-bottom:3rem;">
+      <div class="panel-header">Downloads by Day</div>
+      <div id="payhipTable" class="loading"><div class="spinner"></div><br/>Loading...</div>
+    </div>
+
+    <div class="realtime-header">
+      <h2>GitHub Downloads</h2>
       <span class="realtime-updated" id="downloadsUpdated"></span>
     </div>
+
+    <p style="margin-bottom:1.5rem;color:var(--text-secondary);">Downloads from before the move to Payhip.</p>
 
     <div id="downloadsError" class="error-msg" style="display:none;"></div>
     <div id="downloadsCards" class="stat-grid"></div>
@@ -978,8 +995,9 @@
     document.getElementById('signOutBtn').style.display = 'inline-flex';
     initDates();
     fetchAll();
-    fetchDownloads();
-    fetchDownloadHistory();
+    // History first, because the cards fall back to its totals
+    fetchDownloadHistory().finally(fetchDownloads);
+    fetchPayhip();
   }
 
   // Auto-login on page load if token is still valid
@@ -1012,9 +1030,11 @@
   }
 
   // GA4 Data API calls
-  async function gaReport(body) {
-    // Inject bot traffic filter into every report request
-    if (body.dimensionFilter) {
+  async function gaReport(body, { includeBots = false } = {}) {
+    // Inject bot traffic filter into every report request, unless told not to
+    if (includeBots) {
+      // Leave the filter as it is
+    } else if (body.dimensionFilter) {
       body.dimensionFilter = { andGroup: { expressions: [body.dimensionFilter, BOT_FILTER] } };
     } else {
       body.dimensionFilter = BOT_FILTER;
@@ -1212,6 +1232,102 @@
     }
   }
 
+  // Payhip downloads. Payhip has no API for orders, but it sends Google Analytics a
+  // purchase event for each checkout, free ones included. The checkout address holds
+  // the product keys. Clicks are get_plugin events, sent by ProjectLayout.astro.
+  const PAYHIP_START = '2026-12-30';
+  const PAYHIP_PRODUCTS = [
+    { name: 'Juwen', key: 'J5b3X', path: '/projects/juwen' },
+    { name: 'Tides', key: 'LwjaH', path: '/projects/tides' },
+    { name: 'Orbit', key: 'Aq7lW', path: '/projects/orbit' },
+    { name: 'St Barts', key: 'L3ixZ', path: '/projects/st-barts-reverb-plugin' },
+  ];
+
+  async function fetchPayhip() {
+    const errorBox = document.getElementById('payhipError');
+    const table = document.getElementById('payhipTable');
+    errorBox.style.display = 'none';
+
+    const eventFilter = value => ({ filter: { fieldName: 'eventName', stringFilter: { value, matchType: 'EXACT' } } });
+    const dateRanges = [{ startDate: PAYHIP_START, endDate: 'today' }];
+
+    try {
+      // The bot filter would drop real checkouts from places Google can't identify
+      const [purchases, clicks] = await Promise.all([
+        gaReport({
+          dateRanges,
+          dimensions: [{ name: 'date' }, { name: 'pageLocation' }],
+          metrics: [{ name: 'eventCount' }, { name: 'purchaseRevenue' }],
+          dimensionFilter: eventFilter('purchase'),
+          limit: 10000,
+        }, { includeBots: true }),
+        gaReport({
+          dateRanges,
+          dimensions: [{ name: 'pagePath' }],
+          metrics: [{ name: 'eventCount' }],
+          dimensionFilter: eventFilter('get_plugin'),
+        }, { includeBots: true }),
+      ]);
+      renderPayhip(purchases, clicks);
+    } catch (err) {
+      errorBox.textContent = `Couldn't load Payhip downloads: ${err.message}`;
+      errorBox.style.display = 'block';
+      table.classList.remove('loading');
+      table.innerHTML = '';
+    }
+  }
+
+  function renderPayhip(purchases, clicks) {
+    const byDay = new Map(); // "20261230|Juwen" -> count
+    const totals = new Map(PAYHIP_PRODUCTS.map(p => [p.name, 0]));
+    let revenue = 0;
+
+    (purchases.rows || []).forEach(row => {
+      const [date, location] = row.dimensionValues.map(d => d.value);
+      const count = Number(row.metricValues[0].value);
+      revenue += Number(row.metricValues[1].value);
+      PAYHIP_PRODUCTS.filter(p => location.includes(p.key)).forEach(p => {
+        const id = `${date}|${p.name}`;
+        byDay.set(id, (byDay.get(id) || 0) + count);
+        totals.set(p.name, totals.get(p.name) + count);
+      });
+    });
+
+    const clicksFor = p => (clicks.rows || [])
+      .filter(r => r.dimensionValues[0].value.replace(/\/$/, '') === p.path)
+      .reduce((sum, r) => sum + Number(r.metricValues[0].value), 0);
+    const clickNote = n => `${fmtNum(n)} button ${n === 1 ? 'click' : 'clicks'}`;
+    const card = (label, value, note) => `
+      <div class="stat-card">
+        <div class="label">${escapeHtml(label)}</div>
+        <div class="value">${escapeHtml(value)}</div>
+        <div class="note">${escapeHtml(note)}</div>
+      </div>`;
+
+    const total = [...totals.values()].reduce((sum, n) => sum + n, 0);
+    const totalClicks = PAYHIP_PRODUCTS.reduce((sum, p) => sum + clicksFor(p), 0);
+    const currency = purchases.metadata?.currencyCode || 'USD';
+    document.getElementById('payhipCards').innerHTML =
+      card('Total Downloads', fmtNum(total), clickNote(totalClicks)) +
+      PAYHIP_PRODUCTS.map(p => card(p.name, fmtNum(totals.get(p.name)), clickNote(clicksFor(p)))).join('') +
+      card('Contributions', revenue.toLocaleString('en-GB', { style: 'currency', currency }), 'Before fees');
+
+    const rows = [...byDay].sort(([a], [b]) => b.slice(0, 8).localeCompare(a.slice(0, 8)) || a.localeCompare(b)).map(([id, count]) => {
+      const [date, name] = id.split('|');
+      const day = `${date.slice(0, 4)}-${date.slice(4, 6)}-${date.slice(6)}`;
+      return { dimensionValues: [{ value: fmtDay(day) }, { value: name }], metricValues: [{ value: count }] };
+    });
+    const table = document.getElementById('payhipTable');
+    table.classList.remove('loading');
+    table.innerHTML = buildTable(
+      [{ label: 'Date' }, { label: 'Plugin' }, { label: 'Downloads', align: 'right' }],
+      rows, Math.max(0, ...rows.map(r => r.metricValues[0].value))
+    );
+
+    document.getElementById('payhipUpdated').textContent =
+      'Updated ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+
   // Plugin downloads — all-time counts from public GitHub release assets.
   // Unauthenticated GitHub API is limited to 60 requests/hour per IP, so results are cached.
   const PLUGINS = [
@@ -1236,6 +1352,9 @@
     const res = await fetch(`https://api.github.com/repos/${plugin.repo}/releases?per_page=100`, {
       headers: { 'Accept': 'application/vnd.github+json' },
     });
+
+    // Repo deleted or made private: fall back to the last recorded total
+    if (res.status === 404) return { name: plugin.name, releases: [] };
 
     if (!res.ok) {
       const limited = res.status === 403 || res.status === 429;
@@ -1282,9 +1401,15 @@
   }
 
   function renderDownloads({ fetchedAt, plugins }) {
-    const pluginTotal = p => p.releases.reduce((sum, r) => sum + r.downloads, 0);
+    // Once releases are removed from GitHub, the recorded total is the only count left
+    const latest = downloadHistory?.snapshots.at(-1);
+    const totals = plugins.map((p, i) => {
+      const live = p.releases.length ? p.releases.reduce((sum, r) => sum + r.downloads, 0) : null;
+      const recorded = latest ? countOf(latest, PLUGINS[i]) : null;
+      return live === null && recorded === null ? null : Math.max(live ?? 0, recorded ?? 0);
+    });
     const tracked = plugins.filter(p => p.releases.length > 0);
-    const untracked = plugins.filter(p => p.releases.length === 0);
+    const untracked = plugins.filter((p, i) => totals[i] === null);
 
     const card = (label, value, note, action = '') => `
       <div class="stat-card">
@@ -1295,15 +1420,15 @@
       </div>`;
     const datesButton = i => `<button class="btn btn-small btn-outline dates-btn" onclick="openDownloadDates(${i})">Download dates<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);"> for ${escapeHtml(PLUGINS[i].name)}</span></button>`;
 
-    const grandTotal = tracked.reduce((sum, p) => sum + pluginTotal(p), 0);
+    const grandTotal = sumCounts(totals) ?? 0;
     const totalNote = untracked.length
       ? `Excludes ${untracked.map(p => p.name).join(', ')}`
       : 'All plugins';
 
     document.getElementById('downloadsCards').innerHTML =
       card('Total Downloads', fmtNum(grandTotal), totalNote) +
-      plugins.map((p, i) => p.releases.length
-        ? card(p.name, fmtNum(pluginTotal(p)), `Latest: ${p.releases[0].tag}`, datesButton(i))
+      plugins.map((p, i) => totals[i] !== null
+        ? card(p.name, fmtNum(totals[i]), p.releases.length ? `Latest: ${p.releases[0].tag}` : 'Final GitHub total', datesButton(i))
         : card(p.name, '&ndash;', 'No GitHub release to count', datesButton(i))
       ).join('');
 

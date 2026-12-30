@@ -74,15 +74,14 @@ What happens when you put Adele in St. Barts?:
 
 ## Download
 
-Get it free! Download includes standalone, VST3, and AU versions.
+Get it free! Download includes standalone, VST3, and AU versions. macOS 11 or later, Apple Silicon.
 
 :::buttons
 
-Download St Barts | https://github.com/joeleaton/st-bartholomews | outline
+Get St Bartholomew's free | https://payhip.com/b/L3ixZ | outline
 :::
 
-:::signup
-:::
+St Bartholomew's is free, or you can choose to pay more at checkout. Enter your email and Payhip will send you the download link.
 
 ## Installing on macOS
 

@@ -4,6 +4,9 @@
 // no entry means "unchanged since the last entry". A total of null means the repo has
 // no releases to count, which is different from a release nobody has downloaded.
 //
+// Downloads now go through Payhip, so releases may be removed from GitHub. A total
+// never drops below the last one recorded, which keeps the GitHub-era history.
+//
 // Usage: node snapshot-plugin-downloads.mjs [output path]
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
@@ -18,6 +21,8 @@ async function fetchReleases(repo) {
   const releases = [];
   for (let page = 1; ; page++) {
     const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100&page=${page}`, { headers });
+    // Deleted or private: nothing to count, so the last recorded total is kept.
+    if (res.status === 404) return [];
     // Throw rather than record a gap: a failed request must not look like "no releases".
     if (!res.ok) throw new Error(`GitHub API error ${res.status} for ${repo}`);
     const batch = await res.json();
@@ -32,11 +37,15 @@ async function fetchTotal(repo) {
   return releases.reduce((sum, r) => sum + r.assets.reduce((s, a) => s + a.download_count, 0), 0);
 }
 
-const totals = await Promise.all(REPOS.map(fetchTotal));
-const downloads = Object.fromEntries(REPOS.map((repo, i) => [repo.split('/')[1], totals[i]]));
-
 const history = existsSync(OUTPUT) ? JSON.parse(readFileSync(OUTPUT, 'utf8')) : { snapshots: [] };
 const last = history.snapshots.at(-1);
+
+const totals = await Promise.all(REPOS.map(fetchTotal));
+const downloads = Object.fromEntries(REPOS.map((repo, i) => {
+  const key = repo.split('/')[1];
+  const known = [totals[i], last?.downloads[key]].filter(n => typeof n === 'number');
+  return [key, known.length ? Math.max(...known) : null];
+}));
 
 if (last && JSON.stringify(last.downloads) === JSON.stringify(downloads)) {
   console.log('No change since', last.date);

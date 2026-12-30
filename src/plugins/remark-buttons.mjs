@@ -10,11 +10,17 @@
  *
  * Format per line:  Label | URL  or  Label | URL | outline
  *
+ * A Payhip product URL (https://payhip.com/b/KEY) opens Payhip's checkout over
+ * the page. ProjectLayout.astro loads the script for that; without it, the
+ * button is an ordinary link to the product page.
+ *
  * The CMS inserts blank lines between each line, so the remark AST
  * will have separate paragraph nodes for the opener, each button
  * definition, and the closer. The plugin collects everything between
  * :::buttons and ::: and parses each paragraph as a button.
  */
+
+const PAYHIP_PRODUCT = /^https:\/\/payhip\.com\/b\/([A-Za-z0-9]+)\/?$/;
 
 export default function remarkButtons(options = {}) {
   const base = (options.base || '').replace(/\/+$/, '');
@@ -82,6 +88,10 @@ export default function remarkButtons(options = {}) {
         .map(({ label, url, variant }) => {
           const cls = variant === 'outline' ? 'btn btn-outline' : 'btn btn-primary';
           const href = esc(prefixPath(url, base));
+          const payhipKey = url.match(PAYHIP_PRODUCT)?.[1];
+          if (payhipKey) {
+            return `<a href="${href}" class="${cls} payhip-buy-button" data-product="${payhipKey}" data-theme="none">${esc(label)}</a>`;
+          }
           return `<a href="${href}" class="${cls}">${esc(label)}</a>`;
         })
         .join('\n');
