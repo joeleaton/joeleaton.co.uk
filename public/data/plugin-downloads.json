@@ -214,11 +214,11 @@
     {
       "date": "2026-12-30",
       "downloads": {
-        "orbit": 67,
-        "tides": 55,
-        "st-bartholomews": 6,
+        "orbit": 69,
+        "tides": 57,
+        "st-bartholomews": 8,
         "life": null,
-        "juwen-public": 11
+        "juwen-public": 13
       }
     }
   ]
