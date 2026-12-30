@@ -101,16 +101,14 @@ Global controls: Cross-feedback (0–0.98), dry/wet mix, and master gain (−60 
 
 ## Get Orbit for free!
 
-VST3 + AU + Standalone for macOS. Built with JUCE 8 / C++17.
+VST3 + AU + Standalone for macOS 11 or later, Apple Silicon. Built with JUCE 8 / C++17.
 
 :::buttons 
 
-Download Orbit| [https://github.com/joeleaton/orbit](https://github.com/joeleaton/orbit) | outline
-
+Get Orbit free | https://payhip.com/b/Aq7lW | outline
 :::
 
-:::signup
-:::
+Orbit is free. At the checkout, leave the price at 0 and enter your email, and Payhip, which handles my downloads, will send you the link. If you'd like to support more plugins like this, you can add a contribution there, or [contribute any time](https://payhip.com/b/Kc6xC). It's welcome but completely optional.
 
 ## Installing on macOS
 

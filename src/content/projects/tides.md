@@ -119,17 +119,16 @@ The next iteration will focus on some better presets as these were a bit rushed.
 
 ## Download
 
-Free. Standalone, VST3 and AU. macOS, Apple Silicon.
+Free. Standalone, VST3 and AU. macOS 15 or later, Apple Silicon.
 
-The download includes a quick-start README and two PDFs — a friendly user guide and an exhaustive parameter reference (including all the expected quirks like the LFO knobs visually freezing during morph mode).
+The download includes a quick-start README and two documents — a friendly user guide and an exhaustive parameter reference (including all the expected quirks like the LFO knobs visually freezing during morph mode).
 
 :::buttons
 
-Download Tides | [https://github.com/joeleaton/tides](https://github.com/joeleaton/tides) | outline
+Get Tides free | https://payhip.com/b/LwjaH | outline
 :::
 
-:::signup
-:::
+Tides is free. At the checkout, leave the price at 0 and enter your email, and Payhip, which handles my downloads, will send you the link. If you'd like to support more plugins like this, you can add a contribution there, or [contribute any time](https://payhip.com/b/Kc6xC). It's welcome but completely optional.
 
 # Installing on macOS
 

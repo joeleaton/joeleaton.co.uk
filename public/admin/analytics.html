@@ -775,9 +775,11 @@
   <!-- Plugin downloads tab -->
   <div id="tabDownloads" role="tabpanel" aria-labelledby="tabBtnDownloads" hidden>
     <div class="realtime-header">
-      <h2>Plugin Downloads</h2>
+      <h2>GitHub Plugin Downloads</h2>
       <span class="realtime-updated" id="downloadsUpdated"></span>
     </div>
+
+    <p style="margin-bottom:1.5rem;color:var(--text-secondary);">Downloads from before the move to Payhip. For new downloads and customer emails, see your <a href="https://payhip.com/" target="_blank" rel="noopener">Payhip dashboard</a>.</p>
 
     <div id="downloadsError" class="error-msg" style="display:none;"></div>
     <div id="downloadsCards" class="stat-grid"></div>
@@ -978,8 +980,8 @@
     document.getElementById('signOutBtn').style.display = 'inline-flex';
     initDates();
     fetchAll();
-    fetchDownloads();
-    fetchDownloadHistory();
+    // History first, because the cards fall back to its totals
+    fetchDownloadHistory().finally(fetchDownloads);
   }
 
   // Auto-login on page load if token is still valid
@@ -1237,6 +1239,9 @@
       headers: { 'Accept': 'application/vnd.github+json' },
     });
 
+    // Repo deleted or made private: fall back to the last recorded total
+    if (res.status === 404) return { name: plugin.name, releases: [] };
+
     if (!res.ok) {
       const limited = res.status === 403 || res.status === 429;
       throw new Error(limited ? 'GitHub rate limit reached' : `GitHub API error ${res.status} for ${plugin.repo}`);
@@ -1282,9 +1287,15 @@
   }
 
   function renderDownloads({ fetchedAt, plugins }) {
-    const pluginTotal = p => p.releases.reduce((sum, r) => sum + r.downloads, 0);
+    // Once releases are removed from GitHub, the recorded total is the only count left
+    const latest = downloadHistory?.snapshots.at(-1);
+    const totals = plugins.map((p, i) => {
+      const live = p.releases.length ? p.releases.reduce((sum, r) => sum + r.downloads, 0) : null;
+      const recorded = latest ? countOf(latest, PLUGINS[i]) : null;
+      return live === null && recorded === null ? null : Math.max(live ?? 0, recorded ?? 0);
+    });
     const tracked = plugins.filter(p => p.releases.length > 0);
-    const untracked = plugins.filter(p => p.releases.length === 0);
+    const untracked = plugins.filter((p, i) => totals[i] === null);
 
     const card = (label, value, note, action = '') => `
       <div class="stat-card">
@@ -1295,15 +1306,15 @@
       </div>`;
     const datesButton = i => `<button class="btn btn-small btn-outline dates-btn" onclick="openDownloadDates(${i})">Download dates<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);"> for ${escapeHtml(PLUGINS[i].name)}</span></button>`;
 
-    const grandTotal = tracked.reduce((sum, p) => sum + pluginTotal(p), 0);
+    const grandTotal = sumCounts(totals) ?? 0;
     const totalNote = untracked.length
       ? `Excludes ${untracked.map(p => p.name).join(', ')}`
       : 'All plugins';
 
     document.getElementById('downloadsCards').innerHTML =
       card('Total Downloads', fmtNum(grandTotal), totalNote) +
-      plugins.map((p, i) => p.releases.length
-        ? card(p.name, fmtNum(pluginTotal(p)), `Latest: ${p.releases[0].tag}`, datesButton(i))
+      plugins.map((p, i) => totals[i] !== null
+        ? card(p.name, fmtNum(totals[i]), p.releases.length ? `Latest: ${p.releases[0].tag}` : 'Final GitHub total', datesButton(i))
         : card(p.name, '&ndash;', 'No GitHub release to count', datesButton(i))
       ).join('');
 

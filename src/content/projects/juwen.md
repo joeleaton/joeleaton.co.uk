@@ -105,17 +105,16 @@ There are 51 factory presets: basses, pads, strings, leads, brass, keys, arps an
 
 ## Download
 
-Free. Standalone, VST3 and AU. macOS 11 or later, Apple Silicon and Intel.
+Free. Standalone, VST3 and AU. macOS 15 or later, Apple Silicon and Intel.
 
 The download includes a quick-start README, a user guide and a full parameter reference.
 
 :::buttons
 
-Download Juwen | [https://github.com/joeleaton/juwen-public](https://github.com/joeleaton/juwen-public) | outline
+Get Juwen free | https://payhip.com/b/J5b3X | outline
 :::
 
-:::signup
-:::
+Juwen is free. At the checkout, leave the price at 0 and enter your email, and Payhip, which handles my downloads, will send you the link. If you'd like to support more plugins like this, you can add a contribution there, or [contribute any time](https://payhip.com/b/Kc6xC). It's welcome but completely optional.
 
 ## Installing on macOS
 
