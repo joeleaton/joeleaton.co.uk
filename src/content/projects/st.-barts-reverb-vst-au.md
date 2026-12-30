@@ -81,7 +81,7 @@ Get it free! Download includes standalone, VST3, and AU versions. macOS 11 or la
 Get St Bartholomew's free | https://payhip.com/b/L3ixZ | outline
 :::
 
-St Bartholomew's is free. At the checkout, leave the price at 0 and enter your email, and Payhip, which handles my downloads, will send you the link. If you'd like to support more plugins like this, you can add a contribution there, or [contribute any time](https://payhip.com/b/Kc6xC). It's welcome but completely optional.
+St Bartholomew's is free, or you can choose to pay more at checkout. Enter your email and Payhip will send you the download link.
 
 ## Installing on macOS
 

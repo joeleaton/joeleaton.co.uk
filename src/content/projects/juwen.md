@@ -114,7 +114,7 @@ The download includes a quick-start README, a user guide and a full parameter re
 Get Juwen free | https://payhip.com/b/J5b3X | outline
 :::
 
-Juwen is free. At the checkout, leave the price at 0 and enter your email, and Payhip, which handles my downloads, will send you the link. If you'd like to support more plugins like this, you can add a contribution there, or [contribute any time](https://payhip.com/b/Kc6xC). It's welcome but completely optional.
+Juwen is free, or you can choose to pay more at checkout. Enter your email and Payhip will send you the download link.
 
 ## Installing on macOS
 

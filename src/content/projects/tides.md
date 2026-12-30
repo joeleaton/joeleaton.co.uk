@@ -128,7 +128,7 @@ The download includes a quick-start README and two documents — a friendly user
 Get Tides free | https://payhip.com/b/LwjaH | outline
 :::
 
-Tides is free. At the checkout, leave the price at 0 and enter your email, and Payhip, which handles my downloads, will send you the link. If you'd like to support more plugins like this, you can add a contribution there, or [contribute any time](https://payhip.com/b/Kc6xC). It's welcome but completely optional.
+Tides is free, or you can choose to pay more at checkout. Enter your email and Payhip will send you the download link.
 
 # Installing on macOS
 
