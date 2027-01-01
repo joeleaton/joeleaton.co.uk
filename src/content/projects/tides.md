@@ -31,11 +31,16 @@ publishedDate: 2026-06-02T10:21:00
 
 I've always had a soft spot for instruments that aren't quite filters and aren't quite synths, the ones that resonate and sing. 
 
+:::buttons
+
+Download Tides free | https://payhip.com/b/LwjaH
+:::
+
 Karplus-Strong plucks, self-oscillating ladders, comb filters fed back into themselves until they tune. There's a particular character to a resonator being excited rather than a waveform being filtered, and after the [St. Barts Reverb plugin](../../projects/st-barts-reverb-plugin) I wanted to spend some time chasing it.
 
 Tides is the result. A free polyphonic synthesiser (Standalone, VST3, AU) built around a bucket-brigade-style resonator, with six voice groups, a fully patchable modulation matrix, MPE support, and 33 designed factory presets. I built some early prototypes in Max, and you can hear the results all over my [Beyond the Beyond](../../projects/dying-tides-beyond-the-beyond/) EP. 
 
-I'm working on some walk-through videos and audio demos, but for now here's the lowdown (keep reading for the download link):![Tides main editor](/images/uploads/%20tides-ui-new.png "The Tides editor - exciter, envelope, BBD resonator, output, quad LFO, modulation matrix, and a live viz strip")
+I'm working on some walk-through videos and audio demos, but for now here's the lowdown:![Tides main editor](/images/uploads/%20tides-ui-new.png "The Tides editor - exciter, envelope, BBD resonator, output, quad LFO, modulation matrix, and a live viz strip")
 
 ## BBD
 
@@ -117,18 +122,18 @@ There are 33 factory presets across eight categories including plucks, pads, sel
 
 The next iteration will focus on some better presets as these were a bit rushed. You can get some amazing sounds with some interesting modulation settings as I keep working to replace some of he more stale presets. As always, time...
 
-## Download
+## Download Tides
 
-Free. Standalone, VST3 and AU. macOS 15 or later, Apple Silicon.
-
-The download includes a quick-start README and two documents — a friendly user guide and an exhaustive parameter reference (including all the expected quirks like the LFO knobs visually freezing during morph mode).
+Free for macOS 15 or later, Apple Silicon. Includes standalone, VST3 and AU versions.
 
 :::buttons
 
-Get Tides free | https://payhip.com/b/LwjaH | outline
+Download Tides free | https://payhip.com/b/LwjaH
 :::
 
-Tides is free, or you can choose to pay more at checkout. Enter your email and Payhip will send you the download link.
+Leave the price at 0, enter your email, and Payhip will send you the download link. You can pay something if you'd like to, but you don't have to.
+
+You'll also get a quick-start README, a user guide and a full parameter reference. macOS will block the plugin at first, so follow the install steps below.
 
 # Installing on macOS
 

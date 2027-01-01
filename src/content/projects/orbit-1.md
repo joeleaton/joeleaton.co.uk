@@ -26,6 +26,11 @@ publishedDate: 2026-05-10T20:04:00
 
 I made Orbit during the making of the tracks that turned into [Beyond the Beyond](https://joeleaton.co.uk/projects/dying-tides-beyond-the-beyond/). I struggled to find a tool that could do what I wanted for processing vocals and synths,  in a rhythmic way and also in a way that blurred rhythms together to create something less rigid and clean, something that could sound almost celestial and otherworldly. 
 
+:::buttons
+
+Download Orbit free | https://payhip.com/b/Aq7lW
+:::
+
 I also wanted to _see_ what was I doing to incoming sounds as I was affecting them, getting visual feedback and a novel interactive layer of control beyond knobs and sliders, to help guide the way I can affect the sonic characteristics. Thus, Orbit was born.
 
 The first version didn't have the interactive canvas layer, that came later as I wanted to bring the visual representation, of what was happening sonically, to life. 
@@ -99,16 +104,18 @@ Global controls: Cross-feedback (0–0.98), dry/wet mix, and master gain (−60 
 
 8 factory presets ship with the plugin,  including _Gravity Field_ (4 gravity wells demonstrating spatial warping) and _Industrial Metallic_ (audio-rate FM with high jitter).
 
-## Get Orbit for free!
+## Download Orbit
 
-VST3 + AU + Standalone for macOS 11 or later, Apple Silicon. Built with JUCE 8 / C++17.
+Free for macOS 11 or later, Apple Silicon. Includes standalone, VST3 and AU versions.
 
-:::buttons 
+:::buttons
 
-Get Orbit free | https://payhip.com/b/Aq7lW | outline
+Download Orbit free | https://payhip.com/b/Aq7lW
 :::
 
-Orbit is free, or you can choose to pay more at checkout. Enter your email and Payhip will send you the download link.
+Leave the price at 0, enter your email, and Payhip will send you the download link. You can pay something if you'd like to, but you don't have to.
+
+macOS will block the plugin at first, so follow the install steps below.
 
 ## Installing on macOS
 

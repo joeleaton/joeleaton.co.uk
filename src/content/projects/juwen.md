@@ -31,6 +31,11 @@ publishedDate: 2026-11-26T18:00:00
 
 Way back when, the first thing I bought with my student overdraft was a second hand Roland Juno-6 for £250. Like a lot of people who sold one in a weak moment, I've regretted it ever since. 
 
+:::buttons
+
+Download Juwen free | https://payhip.com/b/J5b3X
+:::
+
 For a new music thing I'm working on, I wanted some of that sound back. The warm, slightly woolly saw pads, the bass that sits where you want it, and that chorus. I even came very close to buying Behringer's hardware copy. So I tried a few demo versions of the software versions out there. They were OK-ish, perfectly usable synths, but none of them had the vibe. They sounded like a picture of a Juno rather than the thing itself.
 
 Then I found [Andy Harman's Juno-60 analysis](https://github.com/pendragon-andyh/Juno60). He sat down with a real Juno-60 and measured it. The envelope curves, timings, LFO delay, filter behaviour and, crucially, the chorus. Proper data rather than ears and guesswork. Seeing it all laid out, it seemed like a fun project to turn it into a synth.
@@ -103,18 +108,18 @@ It also follows the same design language as [Tides](../../projects/tides) and [O
 
 There are 51 factory presets: basses, pads, strings, leads, brass, keys, arps and a few Dual and Split layers. They're written in panel numbers like an old patch sheet, so you could copy them onto a real Juno-6 if you have one.
 
-## Download
+## Download Juwen
 
-Free. Standalone, VST3 and AU. macOS 15 or later, Apple Silicon and Intel.
-
-The download includes a quick-start README, a user guide and a full parameter reference.
+Free for macOS 15 or later, Apple Silicon and Intel. Includes standalone, VST3 and AU versions.
 
 :::buttons
 
-Get Juwen free | https://payhip.com/b/J5b3X | outline
+Download Juwen free | https://payhip.com/b/J5b3X
 :::
 
-Juwen is free, or you can choose to pay more at checkout. Enter your email and Payhip will send you the download link.
+Leave the price at 0, enter your email, and Payhip will send you the download link. You can pay something if you'd like to, but you don't have to.
+
+You'll also get a quick-start README, a user guide and a full parameter reference. macOS will block the plugin at first, so follow the install steps below.
 
 ## Installing on macOS
 
