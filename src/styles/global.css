@@ -678,6 +678,12 @@ h3 { font-size: var(--text-h3); }
 
 .prose .md-buttons .btn {
   font-size: 0.95rem;
+  text-decoration: none;
+}
+
+/* Otherwise the .prose link colour makes the label unreadable */
+.prose .md-buttons .btn-primary {
+  color: var(--on-accent);
 }
 
 /* --- Image Figures --- */

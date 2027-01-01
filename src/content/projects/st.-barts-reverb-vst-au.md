@@ -30,6 +30,11 @@ publishedDate: 2026-02-07T19:35:00
 
 St. Bartholomew's is a neo-gothic church in Brighton (UK), and is widely considered to be the tallest parish church in Britian with potentially the largest volume due to it's non-standard shape - it's huge!
 
+:::buttons
+
+Download St Barts free | https://payhip.com/b/L3ixZ
+:::
+
 Years ago I recorded the reverberant characteristics of the space and used it in my undergraduate teaching.
 
 More recently, I've turned it into a Plug-In (Standalone, VST3, AU). Read about the story behind it and how I created it [in this blog post](../../blog/balloons-bikes-brighton-st-barts-reverb).
@@ -72,16 +77,18 @@ What happens when you put Adele in St. Barts?:
 
 /images/uploads/Adele Wet (St Barts).mp3
 
-## Download
+## Download St Barts
 
-Get it free! Download includes standalone, VST3, and AU versions. macOS 11 or later, Apple Silicon.
+Free for macOS 11 or later, Apple Silicon. Includes standalone, VST3 and AU versions.
 
 :::buttons
 
-Get St Bartholomew's free | https://payhip.com/b/L3ixZ | outline
+Download St Barts free | https://payhip.com/b/L3ixZ
 :::
 
-St Bartholomew's is free, or you can choose to pay more at checkout. Enter your email and Payhip will send you the download link.
+Leave the price at 0, enter your email, and Payhip will send you the download link. You can pay something if you'd like to, but you don't have to.
+
+macOS will block the plugin at first, so follow the install steps below.
 
 ## Installing on macOS
 

@@ -35,6 +35,11 @@ relatedProjects:
 
 Elysium is a synthesiser where you can build and evolve textured harmonic layers of drone-based bliss from scratch.
 
+:::buttons
+
+Download Elysium free | https://drive.google.com/drive/folders/1XcE3oPNnAbdeZBCo7WURzrYtQHAW0qkt?usp=drive_link
+:::
+
 Using additive synthesis, construct chords of sine waves, control movement, add layers, apply distortion and reverb, sit back and bliss-out.
 
 ## Technical Implementation
@@ -47,14 +52,13 @@ The synth consists of 3 banks of oscillators. Sine waves, harmonic notes, and or
 
 Each of the three banks has a set of  effects including chorus, distortion, and AM/FM modulation, and they all  pass through a global reverb unit I built, _Space,_ where you control characteristics as opposed to just straight up reverb params. The modulation processor is based on an old analogue Throbbing Gristle device, but it's my own interpretation of it (I reused it in Orbit).
 
-## Download
+## Download Elysium
 
-The download file is a .pd patch. It's free and fully editable, so you can open it up and explore under the hood. You can even modify and extend it to do new things.
-
-**Requirements:** To run Elysium, you need to download and install [plugdata](https://plugdata.org/)  (Win, macOS, Linux). plugdata runs as standalone application or as a VST3, LV2, CLAP or AU plugin, meaning you can host Elysium in a DAW as a plugin to record, perform, and edit it's sounds.
+Free for macOS, Windows and Linux. Runs in [plugdata](https://plugdata.org/), which is also free, so install that first.
 
 :::buttons
 
-Download Elysium | https://drive.google.com/drive/folders/1XcE3oPNnAbdeZBCo7WURzrYtQHAW0qkt?usp=drive_link | outline
-
+Download Elysium free | https://drive.google.com/drive/folders/1XcE3oPNnAbdeZBCo7WURzrYtQHAW0qkt?usp=drive_link
 :::
+
+Use plugdata on its own, or as a plugin in your DAW. Elysium is an editable .pd patch, so you can open it up and change it.
