@@ -37,7 +37,7 @@ Elysium is a synthesiser where you can build and evolve textured harmonic layers
 
 :::buttons
 
-Download Elysium free | https://drive.google.com/drive/folders/1XcE3oPNnAbdeZBCo7WURzrYtQHAW0qkt?usp=drive_link
+Download Elysium free | https://payhip.com/b/SrKhN
 :::
 
 Using additive synthesis, construct chords of sine waves, control movement, add layers, apply distortion and reverb, sit back and bliss-out.
@@ -58,7 +58,9 @@ Free for macOS, Windows and Linux. Runs in [plugdata](https://plugdata.org/), wh
 
 :::buttons
 
-Download Elysium free | https://drive.google.com/drive/folders/1XcE3oPNnAbdeZBCo7WURzrYtQHAW0qkt?usp=drive_link
+Download Elysium free | https://payhip.com/b/SrKhN
 :::
+
+Leave the price at 0, enter your email, and Payhip will send you the download link. You can pay something if you'd like to, but you don't have to.
 
 Use plugdata on its own, or as a plugin in your DAW. Elysium is an editable .pd patch, so you can open it up and change it.
